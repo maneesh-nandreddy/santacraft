@@ -7,6 +7,7 @@ import "./globals.css";
 const geist = Geist({ variable: "--font-sans", subsets: ["latin"] });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
   title: { default: "SantaCraft – personalised Secret Santa gifts", template: "%s · SantaCraft" },
   description: "Tell us 3 things about your colleague. We craft a gift that feels like you picked it yourself.",
   manifest: "/manifest.webmanifest",
@@ -25,7 +26,7 @@ export const metadata: Metadata = {
 };
 export const viewport: Viewport = { themeColor: "#b3261e", width: "device-width", initialScale: 1 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${geist.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col">

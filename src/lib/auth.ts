@@ -1,9 +1,11 @@
 import "server-only";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
+import { isSupabaseConfigured } from "@/lib/env";
 import type { Profile } from "@/types/db";
 
 export async function getSession() {
+  if (!isSupabaseConfigured()) redirect("/setup");
   const supabase = await createClient();
   const { data } = await supabase.auth.getUser();
   if (!data.user) return { supabase, user: null, profile: null as Profile | null };

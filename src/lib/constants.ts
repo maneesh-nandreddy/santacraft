@@ -1,6 +1,6 @@
 export const ORDER_STATUSES = ["NEW", "ADVANCE_PAID", "SOURCING", "PACKING", "READY", "DELIVERED", "CANCELLED"] as const;
 export type OrderStatus = (typeof ORDER_STATUSES)[number];
-export const KANBAN_STATUSES = ORDER_STATUSES.filter((s) => s !== "CANCELLED");
+export const KANBAN_STATUSES: readonly OrderStatus[] = ORDER_STATUSES.filter((s) => s !== "CANCELLED");
 
 export const STATUS_LABEL: Record<OrderStatus, string> = {
   NEW: "New",

@@ -42,3 +42,20 @@ describe("gift note", () => {
     expect(buildGiftNote("{colleague}: {funny_line}", { colleague: "Sam", likes: [] })).toContain("You make work way more fun");
   });
 });
+
+import { buildOrderWhatsAppText } from "@/lib/order-messages";
+describe("order WhatsApp text", () => {
+  it("is readable and skips empty optional lines", () => {
+    const t = buildOrderWhatsAppText({
+      orderNo: "SS-0012", buyerName: "Ravi", buyerPhone: "9876543210", company: "Acme", colleagueName: "Priya",
+      likes: ["Coffee", "Other"], likesOther: "Trekking", funnyDetail: null, tierLabel: "Special", pricePaise: 34900, advancePaise: 17500,
+      deliveryDate: "2026-12-20", deliveryType: "pickup", statusUrl: "https://x.app/status/abc",
+    });
+    expect(t).toContain("*New Secret Santa order SS-0012*");
+    expect(t).toContain("*Loves:* Coffee, Trekking");
+    expect(t).toContain("*Advance to pay now:* ₹175 (UPI)");
+    expect(t).toContain("(pickup)");
+    expect(t).not.toContain("At work");
+    expect(t).not.toContain("Address");
+  });
+});
