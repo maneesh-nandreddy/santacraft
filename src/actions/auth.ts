@@ -10,9 +10,13 @@ export async function sendMagicLink(email: string): Promise<Result> {
   if (!p.success) return fail("Enter a valid email");
   if (!isSupabaseConfigured()) return fail("Supabase is not configured yet. See the README.");
   const supabase = await createClient();
-  const { error } = await supabase.auth.signInWithOtp({ email: p.data, options: { emailRedirectTo: `${siteUrl()}/auth/callback` } });
-  if (error) return fail(error.message);
-  return { ok: true };
+  try {
+    const { error } = await supabase.auth.signInWithOtp({ email: p.data, options: { emailRedirectTo: `${siteUrl()}/auth/callback` } });
+    if (error) return fail(error.message);
+    return { ok: true };
+  } catch {
+    return fail("Can't reach Supabase. Check NEXT_PUBLIC_SUPABASE_URL in .env.local, make sure the project isn't paused, then restart npm run dev.");
+  }
 }
 
 export async function signOut() {
