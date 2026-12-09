@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 160">
+<g transform="scale(.3125)"><rect width="512" height="512" rx="112" fill="#b3261e"/>
+<g transform="translate(256 262) scale(1) translate(-256 -262)">
+  <rect x="116" y="238" width="280" height="200" rx="22" fill="#fbf7ef"/>
+  <rect x="96" y="190" width="320" height="66" rx="20" fill="#fbf7ef"/>
+  <rect x="96" y="238" width="320" height="10" fill="#000" opacity=".08"/>
+  <rect x="230" y="190" width="52" height="248" fill="#1f6b46"/>
+  <path d="M256 190 C206 120 120 130 150 182 C168 208 232 196 256 190Z" fill="#f2b632"/>
+  <path d="M256 190 C306 120 392 130 362 182 C344 208 280 196 256 190Z" fill="#f2b632"/>
+  <circle cx="256" cy="190" r="20" fill="#1f6b46"/>
+</g></g>
+<text x="184" y="104" font-family="Noto Sans, Arial, sans-serif" font-weight="800" font-size="84" fill="#2a1a17" letter-spacing="-2">Santa<tspan fill="#b3261e">Craft</tspan></text></svg>
